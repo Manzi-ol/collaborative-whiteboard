@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collaborative Whiteboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Whiteboard <span class="tag">live</span></div>
+  <div class="room-info">
+    <span id="presence" class="presence">0 online</span>
+    <button id="copy" class="ghost" type="button">Copy link</button>
+    <button id="leave" class="ghost danger" type="button">Leave</button>
+  </div>
+</header>
+
+<section id="lobby" class="lobby">
+  <h1>Draw together</h1>
+  <p class="muted">A shared canvas with rooms, presence and host controls.</p>
+  <form id="join-form">
+    <label for="name">Name</label>
+    <input id="name" maxlength="40" placeholder="Manzi" required>
+    <label for="room">Room</label>
+    <input id="room" maxlength="32" placeholder="design-review" required>
+    <button type="submit">Join board</button>
+  </form>
+  <p class="hint">The first person in a room is the host and can clear the board.</p>
+</section>
+
+<main id="studio" class="studio hidden">
+  <aside class="toolbar">
+    <div class="tool-group">
+      <span class="tool-label">Color</span>
+      <div id="colors" class="colors"></div>
+      <input id="color" type="color" value="#6ea8fe" aria-label="Custom color">
+    </div>
+    <div class="tool-group">
+      <span class="tool-label">Width <b id="width-label">4</b></span>
+      <input id="width" type="range" min="1" max="24" value="4">
+    </div>
+    <div class="tool-group">
+      <button id="undo" type="button">Undo</button>
+      <button id="clear" type="button" class="ghost" disabled>Clear (host)</button>
+    </div>
+    <div class="tool-group grow">
+      <span class="tool-label">People</span>
+      <ul id="peers" class="peers"></ul>
+    </div>
+    <p id="status" class="status">Connecting...</p>
+  </aside>
+  <div class="canvas-wrap">
+    <canvas id="board"></canvas>
+    <div id="empty" class="empty">Draw the first line.</div>
+  </div>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
