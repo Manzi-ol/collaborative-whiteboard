@@ -69,3 +69,14 @@ teardown.
 ## Roadmap
 
 Project #92 of [Manzi's 100 Projects](https://github.com/Manzi-ol) - Phase 5: Flagship.
+
+## Deploy
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Manzi-ol/collaborative-whiteboard)
+
+The repo ships a `render.yaml` blueprint, a `Procfile`, and a `Dockerfile`, so it can run on any container host:
+
+```bash
+docker build -t collaborative-whiteboard .
+docker run -p 3000:3000 -e PORT=3000 collaborative-whiteboard
+```
